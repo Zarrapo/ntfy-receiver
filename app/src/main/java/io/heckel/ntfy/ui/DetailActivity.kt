@@ -404,9 +404,6 @@ class DetailActivity : AppCompatActivity(), NotificationFragment.NotificationSet
         } catch (_: Exception) {
             // Ignore errors
         }
-
-        // Setup FAB and message bar
-        setupPublishUI()
     }
 
     private fun setupPublishUI() {
@@ -416,8 +413,21 @@ class DetailActivity : AppCompatActivity(), NotificationFragment.NotificationSet
         messageBarPublishButton = messageBar.findViewById(R.id.message_bar_publish_button)
         messageBarExpandButton = messageBar.findViewById(R.id.message_bar_expand_button)
 
-        // Message bar enabled: Show message bar, hide FAB
-        if (repository.getMessageBarEnabled()) {
+        // Clear any insets listener left by another presentation mode.
+        val contentLayout = findViewById<View>(R.id.detail_content_layout)
+        ViewCompat.setOnApplyWindowInsetsListener(contentLayout, null)
+        ViewCompat.setOnApplyWindowInsetsListener(fab, null)
+
+        if (repository.getHidePublishControls()) {
+            fab.visibility = View.GONE
+            messageBar.visibility = View.GONE
+
+            ViewCompat.setOnApplyWindowInsetsListener(contentLayout) { view, insets ->
+                val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+                view.setPadding(view.paddingLeft, view.paddingTop, view.paddingRight, systemBars.bottom)
+                insets
+            }
+        } else if (repository.getMessageBarEnabled()) {
             fab.visibility = View.GONE
             messageBar.visibility = View.VISIBLE
 
@@ -432,7 +442,6 @@ class DetailActivity : AppCompatActivity(), NotificationFragment.NotificationSet
             }
 
             // Handle window insets for navigation bar and keyboard
-            val contentLayout = findViewById<View>(R.id.detail_content_layout)
             ViewCompat.setOnApplyWindowInsetsListener(contentLayout) { view, insets ->
                 val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
                 val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
@@ -443,6 +452,7 @@ class DetailActivity : AppCompatActivity(), NotificationFragment.NotificationSet
             }
         } else {
             // Show FAB, hide message bar
+            contentLayout.setPadding(contentLayout.paddingLeft, contentLayout.paddingTop, contentLayout.paddingRight, 0)
             fab.visibility = View.VISIBLE
             messageBar.visibility = View.GONE
 
@@ -459,6 +469,8 @@ class DetailActivity : AppCompatActivity(), NotificationFragment.NotificationSet
                 insets
             }
         }
+        ViewCompat.requestApplyInsets(contentLayout)
+        ViewCompat.requestApplyInsets(fab)
     }
 
     private fun openPublishDialog(initialMessage: String) {
@@ -528,6 +540,7 @@ class DetailActivity : AppCompatActivity(), NotificationFragment.NotificationSet
 
     override fun onResume() {
         super.onResume()
+        setupPublishUI()
 
         // Mark as "open" so we don't send notifications while this is open
         repository.detailViewSubscriptionId.set(subscriptionId)

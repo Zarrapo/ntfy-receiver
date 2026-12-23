@@ -13,12 +13,12 @@ android {
     compileSdkVersion 36
 
     defaultConfig {
-        applicationId "io.heckel.ntfy"
+        applicationId "io.heckel.ntfy.receiver"
         minSdkVersion 26
         targetSdkVersion 36
 
         versionCode 63
-        versionName "1.25.2"
+        versionName "1.25.2-receiver.1"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
