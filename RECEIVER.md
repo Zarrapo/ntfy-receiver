@@ -33,14 +33,25 @@ misma tarea al recibir cambios en `receive-only` o al iniciarlo manualmente.
 El APK se puede descargar desde la ejecución con el nombre de artefacto
 `ntfy-receiver-release-unsigned`.
 
-El APK debe firmarse antes de instalarlo. Las actualizaciones de una versión
-de distribución deben conservar la misma clave de firma. La clave definitiva
-está pendiente y debe guardarse fuera del repositorio.
+El APK de distribución se firma localmente con `apksigner` y la clave del fork,
+guardada en un archivo PKCS#12 (`.p12`). Para que Android acepte las
+actualizaciones, se firma cada versión con la misma clave. El archivo, su copia
+de seguridad y la contraseña se custodian fuera del repositorio.
 
-## Validación funcional pendiente en un dispositivo real
+## Distribución
 
-- Abrir un canal con el ajuste por defecto: no debe aparecer el lápiz ni la barra.
-- Desactivar la opción: deben recuperarse ambos modos originales, según el ajuste de barra.
-- Volver a activarla, regresar al canal y reiniciar la app: la elección debe persistir.
-- Recibir una notificación en segundo plano desde un servidor ntfy y abrirla.
-- Comprobar navegación gestual y de tres botones, sin contenido tapado ni huecos excesivos.
+Forgejo es el remoto de trabajo y replica el código y las etiquetas a GitHub.
+Cada etiqueta identifica el código usado para compilar una versión. El
+lanzamiento y su APK adjunto se publican por separado en Forgejo y en GitHub.
+
+La carpeta local `releases/` guarda copias de los APK firmados y está excluida
+de Git. La primera versión publicada, `v1.25.2-receiver.1`, está disponible
+en [GitHub Releases](https://github.com/Zarrapo/ntfy-receiver/releases/tag/v1.25.2-receiver.1).
+
+## Validación en Android
+
+Con el APK firmado de la primera versión se comprobó en un móvil la recepción
+de notificaciones en segundo plano y que el ajuste permite ocultar y volver a
+mostrar los controles de publicación. Queda por comprobar la persistencia tras
+reiniciar la app y el ajuste del espacio inferior con navegación por gestos y
+por tres botones.
