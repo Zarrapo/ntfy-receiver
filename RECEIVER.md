@@ -17,19 +17,25 @@ historial y resto de funcionalidades. La aplicación tiene identidad independien
 (`io.heckel.ntfy.receiver`; en compilaciones debug, `io.heckel.ntfy.receiver.debug`),
 por lo que no reemplaza a ntfy oficial ni comparte automáticamente sus datos.
 
-## Compilación
+## Compilación y firma
 
-Requisitos: JDK 17 o compatible, Android SDK 36 y acceso a los repositorios originales
-de Gradle, Google, Maven Central y JitPack.
+La variante de distribución es F-Droid. Para compilarla en el ordenador de
+desarrollo se necesita JDK 17, Android SDK 36 y acceso a los repositorios de
+dependencias configurados en Gradle.
 
 ```bash
-./gradlew :app:assembleFdroidDebug
+./gradlew :app:assembleFdroidRelease
 ```
 
-El APK de prueba firmado con la clave debug local se genera en
-`app/build/outputs/apk/fdroid/debug/`. Para mantener actualizaciones de una versión
-de distribución, utilice una clave de firma propia y estable. No incluya claves
-privadas en el repositorio.
+El APK se genera sin firmar en `app/build/outputs/apk/fdroid/release/`.
+El [flujo de GitHub Actions](.github/workflows/receiver-build.yml) ejecuta la
+misma tarea al recibir cambios en `receive-only` o al iniciarlo manualmente.
+El APK se puede descargar desde la ejecución con el nombre de artefacto
+`ntfy-receiver-release-unsigned`.
+
+El APK debe firmarse antes de instalarlo. Las actualizaciones de una versión
+de distribución deben conservar la misma clave de firma. La clave definitiva
+está pendiente y debe guardarse fuera del repositorio.
 
 ## Validación funcional pendiente en un dispositivo real
 
