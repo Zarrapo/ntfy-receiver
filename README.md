@@ -1,4 +1,7 @@
 # ntfy Android App
+
+> **ntfy Receiver** es un fork de ntfy para Android que permite ocultar los controles de publicación. Consulta [RECEIVER.md](RECEIVER.md) para ver los cambios del fork y cómo compilarlo. Los enlaces de descarga de abajo corresponden al cliente oficial de ntfy.
+
 This is the Android app for [ntfy](https://github.com/binwiederhier/ntfy) ([ntfy.sh](https://ntfy.sh)). You can find the app in [F-Droid](https://f-droid.org/packages/io.heckel.ntfy/) or the [Play Store](https://play.google.com/store/apps/details?id=io.heckel.ntfy), 
 or as .apk files on the [GitHub releases page](https://github.com/binwiederhier/ntfy-android/releases).
 
