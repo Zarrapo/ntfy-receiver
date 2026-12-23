@@ -1,5 +1,7 @@
 name: Build ntfy Receiver
 on:
+  push:
+    branches: [receive-only]
   workflow_dispatch:
 permissions:
   contents: read
