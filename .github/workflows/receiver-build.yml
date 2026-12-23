@@ -16,9 +16,9 @@ jobs:
           java-version: '17'
       - name: Install Android SDK 36
         run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-36" "build-tools;36.0.0"'
-      - run: ./gradlew --no-daemon :app:assembleFdroidDebug
+      - run: ./gradlew --no-daemon :app:assembleFdroidRelease
       - uses: actions/upload-artifact@v7
         with:
-          name: ntfy-receiver-debug
-          path: app/build/outputs/apk/fdroid/debug/*.apk
+          name: ntfy-receiver-release-unsigned
+          path: app/build/outputs/apk/fdroid/release/*-unsigned.apk
           if-no-files-found: error
